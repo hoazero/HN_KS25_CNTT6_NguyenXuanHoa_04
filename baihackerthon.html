@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let games = [
+            {id: 1, name: "ngọc rồng online", price: 12000, category: "Hành động", publisher: "Nintendo", quantity: 0},
+            {id: 2, name: "liên quân", price: 220000, category: "Chiến thuật", publisher: "Sony", quantity: 5},
+            {id: 3, name: "đại hiệp lập chí truyện", price: 100000, category: "Visual Novel", publisher: "From Software", quantity: 2}
+        ];
+
+        function addNewGame(games) {
+            let id = +prompt("nhập id");
+
+            let name = prompt("nhập tên");
+            let price = +prompt("nhập giá");
+            let category = prompt("nhập thể loại");
+            let publisher = prompt("nhập nhà phát hành");
+            let quantity = +prompt("nhập số lượng");
+
+            let newGame = {
+                id: +id,
+                name: name,
+                price: +price,
+                category: category,
+                publisher: publisher,
+                quantity: +quantity
+            };
+            
+            games.push(newGame);
+            console.log(`Đã thêm game ${name} vào cửa hàng`);
+            
+        }
+
+        function showListGames(games) {
+            let listGames = games.forEach(function(game) {
+                console.log(game);
+            })
+        }
+
+        function updateGame(games) {
+            let searchNameGame = prompt("Nhâp tên game cần cập nhật").trim().toLowerCase();
+            let checkName = games.some((game) => game.name === searchNameGame);
+            if(!checkName){
+                console.log(`Game chưa tồn tại trong cửa hàng!`);
+                
+            }else{
+                let index = games.findIndex((game) => game.name === searchNameGame);
+                console.log(index);
+                
+                let price = +prompt("nhập giá mới");
+                let category = prompt("nhập thể loại mới");
+                let publisher = prompt("nhập nhà phát hành mới");
+                let quantity = +prompt("nhập số lượng mới")
+
+                let updateGame = {
+                    id: index+1,
+                    name: searchNameGame,
+                    price: +price,
+                    category: category,
+                    publisher: publisher,
+                    quantity: +quantity
+                }
+
+                games[index] = updateGame;
+                return games;
+            }
+        }
+
+        function deleteGame(games) {
+            let searchNameGame = prompt("Nhâp tên game cần xóa").trim().toLowerCase();
+            let checkName = games.some((game) => game.name === searchNameGame);
+            if(!checkName){
+                console.log(`tên game chưa tồn tại trong cửa hàng!`);
+                
+            }
+
+            let checkDelete = confirm("Xác nhận xóa");
+            if(checkDelete){
+                let index = games.findIndex((game) => game.name === searchNameGame);
+                games.splice(index, 1);
+                console.log("xóa game thành công");
+                
+            }else{
+                console.log("Game sẽ không bị xoá khỏi cửa hàng");
+            }
+        }
+
+        function updatePublisher(games) {
+            let searchPublisher = prompt("Nhập hãng game cần cập nhật");
+            let checkPublisher = games.some((game) => game.publisher === searchPublisher);
+
+            if (!checkPublisher) {
+                console.log("Không tìm thấy hãng game vừa nhập !"); 
+            }
+
+            let newPublisher = prompt("nhập tên mới");
+            let updatePub = games.filter((game) => game.publisher === searchPublisher)
+            .map((game) => game.publisher = newPublisher);
+            console.log("cập nhật hãng thành công");
+            
+        }
+
+        function searchGame(games) {
+            let choice;
+            do {
+                choice = prompt(`
+1. Tìm theo tên
+2. Tìm theo hãng    
+0. Thoát            
+                `)
+
+                switch (choice) {
+                    case "1":
+                        let searchNameGame = prompt("Nhập tên game cần tìm");
+                        let checkName = games.some((game) => game.name === searchNameGame);
+
+                        if (!searchNameGame) {
+                            console.log("Không tìm thấy tên game vừa nhập !"); 
+                        }
+
+                        let gameList = games.filter((game) => game.name === searchNameGame)
+                        .map((game) => game = `Game tìm thấy là <${game.name}>,Giá: <${game.price}>thuộc thể loại: <${game.category}>do <${game.publisher}> phát hành">`);
+                        
+                        console.log(gameList);
+                        
+                        break;
+                
+                    case "2":
+                        let searchCategory = prompt("Nhập thể loại game cần cập nhật");
+                        let checkCategory = games.some((game) => game.category === searchCategory);
+
+                        if (!checkCategory) {
+                            console.log("Không tìm thấy thể loại game vừa nhập !"); 
+                        }
+
+                        let gameListCate = games.filter((game) => game.category === searchCategory)
+                        .map((game) => game);
+
+                        console.log(gameListCate);
+                        
+                        break;
+                
+                    case "0":
+                        console.log("thoát");
+                        break;
+                
+                    default:
+                        console.log("lựa chọn ko hợp lệ");
+                        break;
+                }
+            } while (choice !== "0");
+        }
+
+        function sortGame(games) {
+            let sortPriceGame = games.sort((a, b) => a.price - b.price).map((game) => game);
+            console.log("mảng tăng dần", sortPriceGame);
+            
+            let sortPriceGameReduce = games.sort((a, b) => b.price - a.price).map((game) => game);
+            console.log("mảng giảm dần", sortPriceGameReduce);
+
+            console.log("sắp xếp thành công");
+            
+        }
+
+        let choice;
+        do {
+            choice = prompt(`====Cửa hàng game điện tử====
+1. Thêm game
+2. Hiện thị danh sách game
+3. Cập nhật thông tin game
+4. Xóa game
+5. Cập nhật hãng game
+6. Tìm game
+7. Sắp xếp game theo giá
+8. Bán game
+9. Đóng cửa
+            `);
+
+            switch (choice) {
+                case "1":
+                    addNewGame(games);
+                    break;
+            
+                case "2":
+                    showListGames(games);
+                    break;
+            
+                case "3":
+                    updateGame(games);
+                    break;
+            
+                case "4":
+                    deleteGame(games);
+                    break;
+            
+                case "5":
+                    updatePublisher(games);
+                    break;
+            
+                case "6":
+                    searchGame(games);
+                    break;
+            
+                case "7":
+                    sortGame(games);
+                    break;
+            
+                case "8":
+                    
+                    break;
+            
+                case "9":
+                    console.log("Cửa hàng xin tạm biệt");
+                    
+                    break;
+            
+                default:
+                    console.log("Hãy nhập lại (1-9)");
+                    
+                    break;
+            }
+        } while (choice !== "9");
+
+    </script>
+</body>
+</html>
